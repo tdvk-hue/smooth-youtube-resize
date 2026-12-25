@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Smooth YouTube Resize",
+  "version": "1.5",
+  "description": "Makes YouTube follow smoothly when you resize the window, and keeps a full-screen video in place while you do.",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["smooth.js"], "css": ["smooth.css"], "run_at": "document_start", "world": "MAIN" }
+  ]
+}

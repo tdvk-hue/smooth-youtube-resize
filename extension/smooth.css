@@ -1,0 +1,26 @@
+/* Only while dragging: the video follows its box by CSS instead of waiting for YouTube's
+   script to write new pixel sizes. */
+html.smooth-resizing #movie_player .html5-video-container { width: 100% !important; height: 100% !important; }
+html.smooth-resizing #movie_player video.html5-main-video {
+  width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: contain !important;
+}
+html.smooth-resizing #movie_player .ytp-chrome-bottom {
+  left: var(--smooth-bar-left, 12px) !important; width: calc(100% - 2 * var(--smooth-bar-left, 12px)) !important;
+}
+/* YouTube regroups its columns when the drag ends; until then no sideways scrollbar. */
+html.smooth-resizing { overflow-x: hidden !important; }
+
+/* Always: cards and comments outside the window cost nothing until they are scrolled to.
+   The margin leaves room for YouTube's hover highlight around a card; the sizes are only
+   the guess used until an item has been on screen once. A comment being written in is
+   left alone, so its emoji and mention menus are not cut off. */
+ytd-rich-item-renderer, ytd-compact-video-renderer, #related yt-lockup-view-model,
+ytd-comment-thread-renderer:not(:focus-within) {
+  content-visibility: auto; contain-intrinsic-size: auto 130px; overflow-clip-margin: 12px;
+}
+ytd-rich-item-renderer { contain-intrinsic-size: auto 290px; }
+
+/* The video covers everything: the page behind it costs nothing until it is seen again. */
+html.smooth-video-only :is(#masthead-container, #guide, ytd-mini-guide-renderer, #secondary, #below, #comments) {
+  content-visibility: hidden;
+}
